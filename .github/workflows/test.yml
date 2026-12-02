@@ -21,7 +21,7 @@ jobs:
       - run: uv run --python ${{ matrix.python-version }} pytest --cov=dragino_lorawan --cov-report=term-missing
       - run: uv build
       - name: Check installed command
-        run: uvx --from ./dist/dragino_lorawan-0.0.0-py3-none-any.whl dragino-lorawan --help
+        run: uvx --from ./dist/*.whl dragino-lorawan --help
 
   lint:
     runs-on: ubuntu-latest

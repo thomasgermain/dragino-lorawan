@@ -151,6 +151,206 @@
     "expected": null
   },
   {
+    "family": "LHT65N",
+    "f_port": 2,
+    "payload": "cbf60b0d0376010add7fff",
+    "name": "ds18b20",
+    "expected": {
+      "data": {
+        "BatV": 3.062,
+        "Bat_status": 3,
+        "TempC_SHT": 28.29,
+        "Hum_SHT": 88.6,
+        "Ext_sensor": "Temperature Sensor",
+        "TempC_DS": 27.81
+      }
+    }
+  },
+  {
+    "family": "LHT65N",
+    "f_port": 2,
+    "payload": "cbeaff9c026d01ff387fff",
+    "name": "negative-probe",
+    "expected": {
+      "data": {
+        "BatV": 3.05,
+        "Bat_status": 3,
+        "TempC_SHT": -1,
+        "Hum_SHT": 62.1,
+        "Ext_sensor": "Temperature Sensor",
+        "TempC_DS": -2
+      }
+    }
+  },
+  {
+    "family": "LHT65N",
+    "f_port": 2,
+    "payload": "cbf60b0d0376007fff7fff",
+    "name": "no-probe",
+    "expected": {
+      "data": {
+        "BatV": 3.062,
+        "Bat_status": 3,
+        "TempC_SHT": 28.29,
+        "Hum_SHT": 88.6,
+        "Ext_sensor": "No external sensor"
+      }
+    }
+  },
+  {
+    "family": "LHT65N",
+    "f_port": 2,
+    "payload": "cbf60b0d037602fe0c7fff",
+    "name": "tmp117",
+    "expected": {
+      "data": {
+        "BatV": 3.062,
+        "Bat_status": 3,
+        "TempC_SHT": 28.29,
+        "Hum_SHT": 88.6,
+        "Ext_sensor": "Temperature Sensor",
+        "TempC_TMP117": -5
+      }
+    }
+  },
+  {
+    "family": "LHT65N",
+    "f_port": 2,
+    "payload": "cbf60b0d037604010000001200003c",
+    "name": "interrupt-count",
+    "expected": {
+      "data": {
+        "BatV": 3.062,
+        "Bat_status": 3,
+        "TempC_SHT": 28.29,
+        "Hum_SHT": 88.6,
+        "Work_mode": "Interrupt Sensor send",
+        "Exti_pin_level": "High",
+        "Exti_status": "False",
+        "Exit_count": 18,
+        "Exit_duration": 60
+      }
+    }
+  },
+  {
+    "family": "LHT65N",
+    "f_port": 2,
+    "payload": "cbf60b0d03760500647fff",
+    "name": "illuminance",
+    "expected": {
+      "data": {
+        "BatV": 3.062,
+        "Bat_status": 3,
+        "TempC_SHT": 28.29,
+        "Hum_SHT": 88.6,
+        "Work_mode": "Illumination Sensor",
+        "ILL_lx": 100
+      }
+    }
+  },
+  {
+    "family": "LHT65N",
+    "f_port": 2,
+    "payload": "cbf60b0d0376060bb87fff",
+    "name": "adc",
+    "expected": {
+      "data": {
+        "BatV": 3.062,
+        "Bat_status": 3,
+        "TempC_SHT": 28.29,
+        "Hum_SHT": 88.6,
+        "Work_mode": "ADC Sensor",
+        "ADC_V": 3
+      }
+    }
+  },
+  {
+    "family": "LHT65N",
+    "f_port": 2,
+    "payload": "cbf60b0d03760801020304",
+    "name": "count-32",
+    "expected": {
+      "data": {
+        "BatV": 3.062,
+        "Bat_status": 3,
+        "TempC_SHT": 28.29,
+        "Hum_SHT": 88.6,
+        "Work_mode": "Interrupt Sensor count",
+        "Exit_count": 16909060
+      }
+    }
+  },
+  {
+    "family": "LHT65N",
+    "f_port": 2,
+    "payload": "ff9c0b0d43760900000000",
+    "name": "probe-and-timestamp",
+    "expected": {
+      "data": {
+        "TempC_DS": -1,
+        "Bat_status": 1,
+        "TempC_SHT": 28.29,
+        "Hum_SHT": 88.6,
+        "Work_mode": "DS18B20 & timestamp",
+        "Systimestamp": 0
+      }
+    }
+  },
+  {
+    "family": "LHT65N",
+    "f_port": 2,
+    "payload": "cbf60b0d03760b09c4023a",
+    "name": "sht31",
+    "expected": {
+      "data": {
+        "BatV": 3.062,
+        "Bat_status": 3,
+        "TempC_SHT": 28.29,
+        "Hum_SHT": 88.6,
+        "Work_mode": "SHT31 Sensor",
+        "Ext_TempC_SHT": 25,
+        "Ext_Hum_SHT": 57
+      }
+    }
+  },
+  {
+    "family": "LHT65N",
+    "f_port": 2,
+    "payload": "cbf60b0d0376410add7fff",
+    "name": "datalog",
+    "expected": {
+      "data": {
+        "DATALOG": "[-133.22,28.29,88.6,1975-10-11 20:39:43],"
+      }
+    }
+  },
+  {
+    "family": "LHT65N",
+    "f_port": 2,
+    "payload": "cbf60b0d0376810add7fff",
+    "name": "retransmission",
+    "expected": {
+      "data": {
+        "retransmission_message": "[-133.22,28.29,88.6,1975-10-11 20:39:43],"
+      }
+    }
+  },
+  {
+    "family": "LHT65N",
+    "f_port": 5,
+    "payload": "0b014001ff0c4e",
+    "name": "status",
+    "expected": {
+      "data": {
+        "SENSOR_MODEL": "LHT65N",
+        "FIRMWARE_VERSION": "1.4.0",
+        "FREQUENCY_BAND": "EU868",
+        "SUB_BAND": "NULL",
+        "BAT": 3.15
+      }
+    }
+  },
+  {
     "family": "LDS02",
     "f_port": 10,
     "payload": "8bd00100000500000701",

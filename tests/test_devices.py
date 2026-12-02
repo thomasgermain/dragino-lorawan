@@ -7,7 +7,7 @@ from unittest.mock import Mock
 from lorawan_connection import DeviceDescriptor, GatewayReception, UplinkEvent
 from lorawan_connection.mock import MockConnection
 
-from dragino_lorawan import CPL03LB, LHT65, LT22222, DraginoDevices
+from dragino_lorawan import CPL03LB, LHT65, LHT65N, LT22222, DraginoDevices
 
 T0 = datetime(2026, 1, 1, tzinfo=UTC)
 
@@ -150,6 +150,48 @@ def test_cpl03lb_mode_changes(descriptor: DeviceDescriptor) -> None:
     assert device.pa8_count is None
     assert device.pa8_open is True
     assert device.counts_are_cumulative is None
+
+
+async def test_lht65n_status(descriptor: DeviceDescriptor) -> None:
+    """Discover the ChirpStack profile and merge status with live readings."""
+    descriptor = replace(
+        descriptor,
+        stack="chirpstack",
+        brand_id=LHT65N.identifiers["chirpstack"][0],
+        model_id=LHT65N.identifiers["chirpstack"][1],
+    )
+    collection = DraginoDevices(MockConnection([descriptor], stack_type="chirpstack"))
+    await collection.async_setup()
+    device = collection.devices[descriptor.dev_eui]
+    assert type(device) is LHT65N
+    event = UplinkEvent(
+        descriptor=descriptor,
+        received_at=T0,
+        f_port=2,
+        data=bytes.fromhex("cbf60b0d03760b09c4023a"),
+    )
+    device.handle_event(event)
+    device.handle_event(
+        replace(
+            event,
+            received_at=_seconds(1),
+            f_port=5,
+            data=bytes.fromhex("0b014001ff0c4e"),
+        )
+    )
+    assert device.temperature == 28.29
+    assert device.external_temperature == 25
+    assert device.external_humidity == 57
+    assert device.battery_voltage == 3.15
+    assert device.firmware_version == "1.4.0"
+    # A later retransmission of an old reading must not replace live values.
+    device.handle_event(
+        replace(
+            event, received_at=_seconds(2), data=bytes.fromhex("cbf60b0d0376810add7fff")
+        )
+    )
+    assert device.external_temperature == 25
+    collection.close()
 
 
 def test_lt22222_status(descriptor: DeviceDescriptor) -> None:

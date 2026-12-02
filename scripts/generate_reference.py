@@ -15,6 +15,7 @@ parser.add_argument(
 args = parser.parse_args()
 sources = {
     "LHT65": args.lorawan_devices / "vendor/dragino/lht65.js",
+    "LHT65N": args.chirpstack / "vendors/dragino/codecs/lht65n.js",
     "LDS02": args.chirpstack / "vendors/dragino/codecs/lds02.js",
     "LWL02": args.chirpstack / "vendors/dragino/codecs/lwl02.js",
     "LT22222": args.chirpstack / "vendors/dragino/codecs/lt-22222-l.js",
@@ -48,6 +49,22 @@ for payload, name in (
     ("cbea0105026d4101aa7fff", "datalog"),
 ):
     add("LHT65", 2, payload, name)
+for f_port, payload, name in (
+    (2, "cbf60b0d0376010add7fff", "ds18b20"),
+    (2, "cbeaff9c026d01ff387fff", "negative-probe"),
+    (2, "cbf60b0d0376007fff7fff", "no-probe"),
+    (2, "cbf60b0d037602fe0c7fff", "tmp117"),
+    (2, "cbf60b0d037604010000001200003c", "interrupt-count"),
+    (2, "cbf60b0d03760500647fff", "illuminance"),
+    (2, "cbf60b0d0376060bb87fff", "adc"),
+    (2, "cbf60b0d03760801020304", "count-32"),
+    (2, "ff9c0b0d43760900000000", "probe-and-timestamp"),
+    (2, "cbf60b0d03760b09c4023a", "sht31"),
+    (2, "cbf60b0d0376410add7fff", "datalog"),
+    (2, "cbf60b0d0376810add7fff", "retransmission"),
+    (5, "0b014001ff0c4e", "status"),
+):
+    add("LHT65N", f_port, payload, name)
 for payload, name in (
     ("8bd00100000500000701", "open-alarm"),
     ("0bd00100ffff00001e00", "closed"),

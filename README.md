@@ -12,6 +12,7 @@ This library powers the
 | LDS02 | Door state, open alarm, event count, last opening duration, battery | — | ChirpStack, TTS |
 | LWL02 | Water leak, alarm, event count, last leak duration, battery | Reporting interval, reset count | ChirpStack, TTS |
 | LHT65 | Temperature, humidity, battery, external probe readings | — | TTS |
+| LHT65N | Temperature, humidity, battery, external probe/sensor readings, firmware | Request device status | ChirpStack |
 | CPL03-LB | Single contact/alarm, three pulse counters or contact inputs, durations, battery, firmware | Request device status | ChirpStack, TTS |
 
 Every model also exposes `rssi` and `snr` from the strongest gateway reception of
@@ -117,13 +118,13 @@ malformed payloads atomically. Partial updates retain other readings, and older
 uplinks cannot replace newer values. Absent or disconnected readings are `None`.
 
 Downlink commands require an API key with downlink write permission. LT-22222-L
-relay and digital-output commands wait for acknowledgement; LWL02 and CPL03-LB
-commands are queued for the device's next receive window.
+relay and digital-output commands wait for acknowledgement; LWL02, LHT65N, and
+CPL03-LB commands are queued for the device's next receive window.
 
 ## Development
 
 All payload decoders live in `src/dragino_lorawan/decoders.py`, with separate
-functions for LHT65, LDS02, LWL02, CPL03-LB, and LT-22222-L. Live device
+functions for LHT65, LHT65N, LDS02, LWL02, CPL03-LB, and LT-22222-L. Live device
 handling remains in `device.py`, model properties and commands in `models.py`,
 and the shared decoded payload types in `payload.py`.
 

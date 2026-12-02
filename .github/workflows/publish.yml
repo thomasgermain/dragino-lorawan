@@ -18,7 +18,7 @@ jobs:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: sed -i "s/^version = \"0\\.0\\.0\"$/version = \"${RELEASE_TAG}\"/" pyproject.toml
       - run: uv build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/

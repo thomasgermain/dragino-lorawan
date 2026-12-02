@@ -22,6 +22,7 @@ sources = {
     "CPL03LB": args.chirpstack / "vendors/dragino/codecs/cpl03-lb.js",
     "LDDS75": args.chirpstack / "vendors/dragino/codecs/ldds75.js",
     "LDDS75_V1": args.lorawan_devices / "vendor/dragino/ldds75.js",
+    "LHT52": args.lorawan_devices / "vendor/dragino/lht52.js",
 }
 cases = []
 
@@ -80,6 +81,17 @@ for payload, name in (
     ("0b4501f401", "interrupt"),
 ):
     add("LDDS75_V1", 2, payload, name)
+for f_port, payload, name in (
+    (2, "08cd02207fff0161cd4edd", "ttn-example"),
+    (2, "fe0c03e80a28016a000000", "negative-probe"),
+    (2, "0000000008fc0161cd4edd", "zero"),
+    (2, "08cd0220", "reset"),
+    (3, "08cd02207fff0161cd4edd", "datalog"),
+    (4, "28ff641e0f000048", "probe-id"),
+    (5, "090100010b0b3a", "status"),
+    (5, "09011201000e10", "status-1.1.2"),
+):
+    add("LHT52", f_port, payload, name)
 for payload, name in (
     ("8bd00100000500000701", "open-alarm"),
     ("0bd00100ffff00001e00", "closed"),

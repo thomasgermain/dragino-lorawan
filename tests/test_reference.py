@@ -11,6 +11,7 @@ from dragino_lorawan import (
     CPL03LB,
     LDDS75,
     LDS02,
+    LHT52,
     LHT65,
     LHT65N,
     LT22222,
@@ -30,6 +31,7 @@ MODELS: dict[str, type[DraginoDevice]] = {
     "CPL03LB": CPL03LB,
     "LDDS75": LDDS75,
     "LDDS75_V1": LDDS75,
+    "LHT52": LHT52,
 }
 
 
@@ -138,8 +140,27 @@ MAPPINGS: dict[str, dict[str, tuple[str, Callable[[Any], Any]]]] = {
         "Distance": ("distance", distance),
         "Interrupt_status": ("interrupt", bool),
     },
+    "LHT52": {
+        "TempC_SHT": ("temperature", same),
+        "Hum_SHT": ("humidity", same),
+        "TempC_DS": ("external_temperature", lambda v: None if v == 327.67 else v),
+        "Bat_mV": ("battery_voltage", lambda v: v / 1000),
+        "Firmware_Version": ("firmware_version", ".".join),
+    },
 }
 IGNORED = {
+    "LHT52": {
+        "Node_type",
+        "Ext",
+        "Systimestamp",
+        # Non-measurement frames decode to an empty payload.
+        "Status",
+        "DATALOG",
+        "DS18B20_ID",
+        "Sensor_Model",
+        "Freq_Band",
+        "Sub_Band",
+    },
     "LDDS75": set(),
     "LDDS75_V1": {"Node_type"},
     "LHT65": {"Ext_sensor", "Work_mode", "Systimestamp"},

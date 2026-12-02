@@ -13,6 +13,7 @@ This library powers the
 | LWL02 | Water leak, alarm, event count, last leak duration, battery | Reporting interval, reset count | ChirpStack, TTS |
 | LHT65 | Temperature, humidity, battery, external probe readings | — | TTS |
 | LHT65N | Temperature, humidity, battery, external probe/sensor readings, firmware | Request device status | ChirpStack |
+| LHT52 | Temperature, humidity, external probe temperature, battery and firmware from status reports | — | TTS |
 | CPL03-LB | Single contact/alarm, three pulse counters or contact inputs, durations, battery, firmware | Request device status | ChirpStack, TTS |
 | LDDS75 | Distance, battery, interrupt, DS18B20 temperature, sensor detection | — | ChirpStack, TTS |
 
@@ -125,7 +126,7 @@ CPL03-LB commands are queued for the device's next receive window.
 ## Development
 
 All payload decoders live in `src/dragino_lorawan/decoders.py`, with separate
-functions for LHT65, LHT65N, LDS02, LWL02, CPL03-LB, LDDS75, and LT-22222-L.
+functions for LHT65, LHT65N, LHT52, LDS02, LWL02, CPL03-LB, LDDS75, and LT-22222-L.
 Live device handling remains in `device.py`, model properties and commands in
 `models.py`, and the shared decoded payload types in `payload.py`.
 

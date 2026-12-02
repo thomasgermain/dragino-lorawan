@@ -454,6 +454,122 @@
     }
   },
   {
+    "family": "LHT52",
+    "f_port": 2,
+    "payload": "08cd02207fff0161cd4edd",
+    "name": "ttn-example",
+    "expected": {
+      "data": {
+        "TempC_SHT": 22.53,
+        "Hum_SHT": 54.4,
+        "TempC_DS": 327.67,
+        "Ext": 1,
+        "Systimestamp": 1640845021,
+        "Node_type": "LHT52"
+      }
+    }
+  },
+  {
+    "family": "LHT52",
+    "f_port": 2,
+    "payload": "fe0c03e80a28016a000000",
+    "name": "negative-probe",
+    "expected": {
+      "data": {
+        "TempC_SHT": -5,
+        "Hum_SHT": 100,
+        "TempC_DS": 26,
+        "Ext": 1,
+        "Systimestamp": 1778384896,
+        "Node_type": "LHT52"
+      }
+    }
+  },
+  {
+    "family": "LHT52",
+    "f_port": 2,
+    "payload": "0000000008fc0161cd4edd",
+    "name": "zero",
+    "expected": {
+      "data": {
+        "TempC_SHT": 0,
+        "Hum_SHT": 0,
+        "TempC_DS": 23,
+        "Ext": 1,
+        "Systimestamp": 1640845021,
+        "Node_type": "LHT52"
+      }
+    }
+  },
+  {
+    "family": "LHT52",
+    "f_port": 2,
+    "payload": "08cd0220",
+    "name": "reset",
+    "expected": {
+      "data": {
+        "Status": "RPL data or sensor reset",
+        "Node_type": "LHT52"
+      }
+    }
+  },
+  {
+    "family": "LHT52",
+    "f_port": 3,
+    "payload": "08cd02207fff0161cd4edd",
+    "name": "datalog",
+    "expected": {
+      "data": {
+        "Node_type": "LHT52",
+        "DATALOG": "[22.53,54.4,327.67,1,2021-12-30 07:17:01],"
+      }
+    }
+  },
+  {
+    "family": "LHT52",
+    "f_port": 4,
+    "payload": "28ff641e0f000048",
+    "name": "probe-id",
+    "expected": {
+      "data": {
+        "DS18B20_ID": "28ff641e0f000048",
+        "Node_type": "LHT52"
+      }
+    }
+  },
+  {
+    "family": "LHT52",
+    "f_port": 5,
+    "payload": "090100010b0b3a",
+    "name": "status",
+    "expected": {
+      "data": {
+        "Sensor_Model": 9,
+        "Firmware_Version": "100",
+        "Freq_Band": 1,
+        "Sub_Band": 11,
+        "Bat_mV": 2874,
+        "Node_type": "LHT52"
+      }
+    }
+  },
+  {
+    "family": "LHT52",
+    "f_port": 5,
+    "payload": "09011201000e10",
+    "name": "status-1.1.2",
+    "expected": {
+      "data": {
+        "Sensor_Model": 9,
+        "Firmware_Version": "112",
+        "Freq_Band": 1,
+        "Sub_Band": 0,
+        "Bat_mV": 3600,
+        "Node_type": "LHT52"
+      }
+    }
+  },
+  {
     "family": "LDS02",
     "f_port": 10,
     "payload": "8bd00100000500000701",

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "d8c36156db8bd45a01c41c91526615b25dec8e56",
+  "packages": {
+    ".": {
+      "release-type": "python",
+      "pull-request-title-pattern": "Release ${version}",
+      "include-component-in-tag": false,
+      "include-v-in-tag": false,
+      "include-v-in-release-name": false,
+      "bump-minor-pre-major": true,
+      "bump-patch-for-minor-pre-major": false,
+      "draft": false,
+      "draft-pull-request": false,
+      "skip-changelog": true,
+      "changelog-type": "github",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "uv.lock"
+        }
+      ]
+    }
+  }
+}

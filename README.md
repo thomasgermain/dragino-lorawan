@@ -16,6 +16,7 @@ This library powers the
 | LHT52 | Temperature, humidity, external probe temperature, battery and firmware from status reports | — | TTS |
 | CPL03-LB | Single contact/alarm, three pulse counters or contact inputs, durations, battery, firmware | Request device status | ChirpStack, TTS |
 | LDDS75 | Distance, battery, interrupt, DS18B20 temperature, sensor detection | — | ChirpStack, TTS |
+| LSE01 | Soil moisture, soil temperature, soil conductivity, DS18B20 temperature, battery, interrupt | — | TTS |
 
 Every model also exposes `rssi` and `snr` from the strongest gateway reception of
 the latest uplink, when the connection reports gateway metadata.
@@ -126,9 +127,9 @@ CPL03-LB commands are queued for the device's next receive window.
 ## Development
 
 All payload decoders live in `src/dragino_lorawan/decoders.py`, with separate
-functions for LHT65, LHT65N, LHT52, LDS02, LWL02, CPL03-LB, LDDS75, and LT-22222-L.
-Live device handling remains in `device.py`, model properties and commands in
-`models.py`, and the shared decoded payload types in `payload.py`.
+functions for LHT65, LHT65N, LHT52, LDS02, LWL02, CPL03-LB, LDDS75, LSE01, and
+LT-22222-L. Live device handling remains in `device.py`, model properties and
+commands in `models.py`, and the shared decoded payload types in `payload.py`.
 
 ```sh
 uv sync

@@ -570,6 +570,228 @@
     }
   },
   {
+    "family": "LSE01",
+    "f_port": 2,
+    "payload": "0d1300d508f707a1004e10",
+    "name": "reading",
+    "expected": {
+      "data": {
+        "Bat": 3.347,
+        "TempC_DS18B20": "21.3",
+        "water_SOIL": "22.95",
+        "temp_SOIL": "19.53",
+        "conduct_SOIL": 78
+      }
+    }
+  },
+  {
+    "family": "LSE01",
+    "f_port": 2,
+    "payload": "0d13ff9c08f707a1004e11",
+    "name": "negative-probe-interrupt",
+    "expected": {
+      "data": {
+        "Bat": 3.347,
+        "TempC_DS18B20": "-10.0",
+        "water_SOIL": "22.95",
+        "temp_SOIL": "19.53",
+        "conduct_SOIL": 78
+      }
+    }
+  },
+  {
+    "family": "LSE01",
+    "f_port": 2,
+    "payload": "0d13000000000000000010",
+    "name": "zero",
+    "expected": {
+      "data": {
+        "Bat": 3.347,
+        "TempC_DS18B20": "0.0",
+        "water_SOIL": "0.00",
+        "temp_SOIL": "0.00",
+        "conduct_SOIL": 0
+      }
+    }
+  },
+  {
+    "family": "LSE01",
+    "f_port": 2,
+    "payload": "0d1300d5270f1f40ffff10",
+    "name": "max",
+    "expected": {
+      "data": {
+        "Bat": 3.347,
+        "TempC_DS18B20": "21.3",
+        "water_SOIL": "99.99",
+        "temp_SOIL": "80.00",
+        "conduct_SOIL": 65535
+      }
+    }
+  },
+  {
+    "family": "LSE01_114",
+    "f_port": 2,
+    "payload": "0d1300d508f707a1004e10",
+    "name": "reading",
+    "expected": {
+      "data": {
+        "Bat": 3.347,
+        "TempC_DS18B20": "21.30",
+        "water_SOIL": "22.95",
+        "temp_SOIL": "19.53",
+        "conduct_SOIL": 78,
+        "Sensor_flag": 1,
+        "Interrupt_flag": 0,
+        "Hardware_flag": 0
+      }
+    }
+  },
+  {
+    "family": "LSE01_114",
+    "f_port": 2,
+    "payload": "0d13ff9c08f707a1004e11",
+    "name": "negative-probe-interrupt",
+    "expected": {
+      "data": {
+        "Bat": 3.347,
+        "TempC_DS18B20": "-10.00",
+        "water_SOIL": "22.95",
+        "temp_SOIL": "19.53",
+        "conduct_SOIL": 78,
+        "Sensor_flag": 1,
+        "Interrupt_flag": 1,
+        "Hardware_flag": 0
+      }
+    }
+  },
+  {
+    "family": "LSE01_114",
+    "f_port": 2,
+    "payload": "0d13000000000000000010",
+    "name": "zero",
+    "expected": {
+      "data": {
+        "Bat": 3.347,
+        "TempC_DS18B20": "0.00",
+        "water_SOIL": "0.00",
+        "temp_SOIL": "0.00",
+        "conduct_SOIL": 0,
+        "Sensor_flag": 1,
+        "Interrupt_flag": 0,
+        "Hardware_flag": 0
+      }
+    }
+  },
+  {
+    "family": "LSE01_114",
+    "f_port": 2,
+    "payload": "0d1300d5270f1f40ffff10",
+    "name": "max",
+    "expected": {
+      "data": {
+        "Bat": 3.347,
+        "TempC_DS18B20": "21.30",
+        "water_SOIL": "99.99",
+        "temp_SOIL": "80.00",
+        "conduct_SOIL": 65535,
+        "Sensor_flag": 1,
+        "Interrupt_flag": 0,
+        "Hardware_flag": 0
+      }
+    }
+  },
+  {
+    "family": "LSE01_121",
+    "f_port": 2,
+    "payload": "0d1300d508f707a1004e10",
+    "name": "reading",
+    "expected": {
+      "data": {
+        "BatV": 3.347,
+        "temp_DS18B20": "21.30",
+        "temp_SOIL": "19.53",
+        "water_SOIL": "22.95",
+        "conduct_SOIL": 78,
+        "s_flag": 1,
+        "i_flag": 0,
+        "Mod": 0
+      }
+    }
+  },
+  {
+    "family": "LSE01_121",
+    "f_port": 2,
+    "payload": "0d13ff9c08f707a1004e11",
+    "name": "negative-probe-interrupt",
+    "expected": {
+      "data": {
+        "BatV": 3.347,
+        "temp_DS18B20": "-10.00",
+        "temp_SOIL": "19.53",
+        "water_SOIL": "22.95",
+        "conduct_SOIL": 78,
+        "s_flag": 1,
+        "i_flag": 1,
+        "Mod": 0
+      }
+    }
+  },
+  {
+    "family": "LSE01_121",
+    "f_port": 2,
+    "payload": "0d13000000000000000010",
+    "name": "zero",
+    "expected": {
+      "data": {
+        "BatV": 3.347,
+        "temp_DS18B20": "0.00",
+        "temp_SOIL": "0.00",
+        "water_SOIL": "0.00",
+        "conduct_SOIL": 0,
+        "s_flag": 1,
+        "i_flag": 0,
+        "Mod": 0
+      }
+    }
+  },
+  {
+    "family": "LSE01_121",
+    "f_port": 2,
+    "payload": "0d1300d5270f1f40ffff10",
+    "name": "max",
+    "expected": {
+      "data": {
+        "BatV": 3.347,
+        "temp_DS18B20": "21.30",
+        "temp_SOIL": "80.00",
+        "water_SOIL": "99.99",
+        "conduct_SOIL": 65535,
+        "s_flag": 1,
+        "i_flag": 0,
+        "Mod": 0
+      }
+    }
+  },
+  {
+    "family": "LSE01_121",
+    "f_port": 2,
+    "payload": "0d1300d5011803e800c890",
+    "name": "mod-1",
+    "expected": {
+      "data": {
+        "BatV": 3.347,
+        "temp_DS18B20": "21.30",
+        "Soil_dielectric_constant": "28.0",
+        "Raw_water_SOIL": 1000,
+        "Raw_conduct_SOIL": 200,
+        "s_flag": 1,
+        "i_flag": 0,
+        "Mod": 1
+      }
+    }
+  },
+  {
     "family": "LDS02",
     "f_port": 10,
     "payload": "8bd00100000500000701",

@@ -7,7 +7,15 @@ from unittest.mock import Mock
 from lorawan_connection import DeviceDescriptor, GatewayReception, UplinkEvent
 from lorawan_connection.mock import MockConnection
 
-from dragino_lorawan import CPL03LB, LDDS75, LHT65, LHT65N, LT22222, DraginoDevices
+from dragino_lorawan import (
+    CPL03LB,
+    LDDS75,
+    LHT65,
+    LHT65N,
+    LSE01,
+    LT22222,
+    DraginoDevices,
+)
 
 T0 = datetime(2026, 1, 1, tzinfo=UTC)
 
@@ -268,5 +276,26 @@ def test_ldds75_interrupt_at(descriptor: DeviceDescriptor) -> None:
     assert device.interrupt_at == _seconds(2)
     device.handle_event(
         replace(event, received_at=_seconds(3), data=bytes.fromhex("0cf20aef0000e501"))
+    )
+    assert device.interrupt_at is None
+
+
+def test_lse01_interrupt_at(descriptor: DeviceDescriptor) -> None:
+    """Timestamp only readings whose interrupt flag is set."""
+    device = LSE01(descriptor)
+    event = UplinkEvent(
+        descriptor=descriptor,
+        received_at=_seconds(1),
+        f_port=2,
+        data=bytes.fromhex("0d1300d508f707a1004e11"),
+    )
+    device.handle_event(event)
+    assert device.interrupt_at == _seconds(1)
+    device.handle_event(
+        replace(
+            event,
+            received_at=_seconds(2),
+            data=bytes.fromhex("0d1300d508f707a1004e10"),
+        )
     )
     assert device.interrupt_at is None

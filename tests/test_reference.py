@@ -14,6 +14,7 @@ from dragino_lorawan import (
     LHT52,
     LHT65,
     LHT65N,
+    LSE01,
     LT22222,
     LWL02,
     DraginoDevice,
@@ -32,6 +33,9 @@ MODELS: dict[str, type[DraginoDevice]] = {
     "LDDS75": LDDS75,
     "LDDS75_V1": LDDS75,
     "LHT52": LHT52,
+    "LSE01": LSE01,
+    "LSE01_114": LSE01,
+    "LSE01_121": LSE01,
 }
 
 
@@ -46,6 +50,15 @@ def equals(expected: str) -> Callable[[Any], bool]:
 def distance(value: int | str) -> int | None:
     """The codecs report missing and invalid readings as text."""
     return value if isinstance(value, int) else None
+
+
+_LSE01: dict[str, tuple[str, Callable[[Any], Any]]] = {
+    "Bat": ("battery_voltage", same),
+    "TempC_DS18B20": ("external_temperature", float),
+    "water_SOIL": ("soil_moisture", float),
+    "temp_SOIL": ("soil_temperature", float),
+    "conduct_SOIL": ("soil_conductivity", same),
+}
 
 
 # Reference key -> (our key, converter). Every reference key must be mapped
@@ -147,6 +160,14 @@ MAPPINGS: dict[str, dict[str, tuple[str, Callable[[Any], Any]]]] = {
         "Bat_mV": ("battery_voltage", lambda v: v / 1000),
         "Firmware_Version": ("firmware_version", ".".join),
     },
+    "LSE01": _LSE01,
+    "LSE01_114": {**_LSE01, "Interrupt_flag": ("interrupt", bool)},
+    "LSE01_121": {
+        **_LSE01,
+        "BatV": ("battery_voltage", same),
+        "temp_DS18B20": ("external_temperature", float),
+        "i_flag": ("interrupt", bool),
+    },
 }
 IGNORED = {
     "LHT52": {
@@ -163,6 +184,16 @@ IGNORED = {
     },
     "LDDS75": set(),
     "LDDS75_V1": {"Node_type"},
+    "LSE01": set(),
+    "LSE01_114": {"Sensor_flag", "Hardware_flag"},
+    # MOD=1 raw readings are not calibrated values and are cleared.
+    "LSE01_121": {
+        "s_flag",
+        "Mod",
+        "Soil_dielectric_constant",
+        "Raw_water_SOIL",
+        "Raw_conduct_SOIL",
+    },
     "LHT65": {"Ext_sensor", "Work_mode", "Systimestamp"},
     "LHT65N": {
         "Ext_sensor",

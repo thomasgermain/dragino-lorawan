@@ -23,6 +23,9 @@ sources = {
     "LDDS75": args.chirpstack / "vendors/dragino/codecs/ldds75.js",
     "LDDS75_V1": args.lorawan_devices / "vendor/dragino/ldds75.js",
     "LHT52": args.lorawan_devices / "vendor/dragino/lht52.js",
+    "LSE01": args.lorawan_devices / "vendor/dragino/lse01.js",
+    "LSE01_114": args.lorawan_devices / "vendor/dragino/lse01-114.js",
+    "LSE01_121": args.lorawan_devices / "vendor/dragino/lse01-121.js",
 }
 cases = []
 
@@ -92,6 +95,16 @@ for f_port, payload, name in (
     (5, "09011201000e10", "status-1.1.2"),
 ):
     add("LHT52", f_port, payload, name)
+_LSE01_CASES = (
+    ("0d1300d508f707a1004e10", "reading"),
+    ("0d13ff9c08f707a1004e11", "negative-probe-interrupt"),
+    ("0d13000000000000000010", "zero"),
+    ("0d1300d5270f1f40ffff10", "max"),
+)
+for family in ("LSE01", "LSE01_114", "LSE01_121"):
+    for payload, name in _LSE01_CASES:
+        add(family, 2, payload, name)
+add("LSE01_121", 2, "0d1300d5011803e800c890", "mod-1")
 for payload, name in (
     ("8bd00100000500000701", "open-alarm"),
     ("0bd00100ffff00001e00", "closed"),

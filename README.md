@@ -144,9 +144,12 @@ Tests include reference outputs from the vendor JavaScript codecs for every
 decoder family, and malformed, partial, and out-of-order messages.
 See [fixture provenance and regeneration](tests/fixtures/README.md).
 
-Release Please automatically dispatches the PyPI publishing workflow after creating
-a release. To retry a missed publication, run `Publish to PyPI` from GitHub Actions
-with the release tag as `release_tag`.
+Release Please automatically dispatches the PyPI publishing workflow on the release
+tag after creating a release.
+
+Dependabot checks Python and GitHub Actions dependencies weekly. To check manually,
+open **Insights → Dependency graph → Dependabot**, select **Recent update jobs**
+for the desired ecosystem, then select **Check for updates**.
 
 ## License
 

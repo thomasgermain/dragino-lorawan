@@ -13,13 +13,7 @@
       "draft": false,
       "draft-pull-request": false,
       "skip-changelog": true,
-      "changelog-type": "github",
-      "extra-files": [
-        {
-          "type": "generic",
-          "path": "uv.lock"
-        }
-      ]
+      "changelog-type": "github"
     }
   }
 }

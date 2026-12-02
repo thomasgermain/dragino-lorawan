@@ -9,6 +9,7 @@ import pytest
 
 from dragino_lorawan import (
     CPL03LB,
+    LDDS75,
     LDS02,
     LHT65,
     LHT65N,
@@ -27,6 +28,8 @@ MODELS: dict[str, type[DraginoDevice]] = {
     "LWL02": LWL02,
     "LT22222": LT22222,
     "CPL03LB": CPL03LB,
+    "LDDS75": LDDS75,
+    "LDDS75_V1": LDDS75,
 }
 
 
@@ -36,6 +39,11 @@ def same(value: Any) -> Any:
 
 def equals(expected: str) -> Callable[[Any], bool]:
     return lambda value: value == expected
+
+
+def distance(value: int | str) -> int | None:
+    """The codecs report missing and invalid readings as text."""
+    return value if isinstance(value, int) else None
 
 
 # Reference key -> (our key, converter). Every reference key must be mapped
@@ -118,8 +126,22 @@ MAPPINGS: dict[str, dict[str, tuple[str, Callable[[Any], Any]]]] = {
         "FIRMWARE_VERSION": ("firmware_version", same),
         "BAT": ("battery_voltage", same),
     },
+    "LDDS75": {
+        "Bat": ("battery_voltage", same),
+        "Distance": ("distance", distance),
+        "Interrupt_flag": ("interrupt", bool),
+        "TempC_DS18B20": ("temperature", float),
+        "Sensor_flag": ("sensor_detected", bool),
+    },
+    "LDDS75_V1": {
+        "Bat": ("battery_voltage", same),
+        "Distance": ("distance", distance),
+        "Interrupt_status": ("interrupt", bool),
+    },
 }
 IGNORED = {
+    "LDDS75": set(),
+    "LDDS75_V1": {"Node_type"},
     "LHT65": {"Ext_sensor", "Work_mode", "Systimestamp"},
     "LHT65N": {
         "Ext_sensor",

@@ -5,6 +5,7 @@ from lorawan_connection import DeviceCollection
 from .device import DraginoDevice
 from .models import (
     CPL03LB,
+    LDDS75,
     LDS02,
     LHT65,
     LHT65N,
@@ -19,11 +20,12 @@ from .payload import DecodedPayload, Value
 class DraginoDevices(DeviceCollection[DraginoDevice]):
     """Discover Dragino devices using official catalog identities."""
 
-    DEVICES = (LT22222, LHT65, LHT65N, LDS02, LWL02, CPL03LB)
+    DEVICES = (LT22222, LHT65, LHT65N, LDS02, LWL02, CPL03LB, LDDS75)
 
 
 __all__ = [
     "CPL03LB",
+    "LDDS75",
     "LDS02",
     "LHT65",
     "LHT65N",

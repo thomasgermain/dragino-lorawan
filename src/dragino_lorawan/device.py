@@ -15,6 +15,7 @@ from lorawan_connection import (
 
 from .decoders import (
     decode_cpl03lb,
+    decode_ldds75,
     decode_lds02,
     decode_lht65,
     decode_lht65n,
@@ -26,7 +27,7 @@ from .payload import DecodedPayload, Value
 _LOGGER = logging.getLogger(__name__)
 
 type DecoderProtocol = Literal[
-    "lht65", "lht65n", "lds02", "lwl02", "lt22222", "cpl03lb"
+    "lht65", "lht65n", "lds02", "lwl02", "lt22222", "cpl03lb", "ldds75"
 ]
 
 _DECODERS: dict[DecoderProtocol, Callable[[int, bytes], DecodedPayload]] = {
@@ -36,6 +37,7 @@ _DECODERS: dict[DecoderProtocol, Callable[[int, bytes], DecodedPayload]] = {
     "lwl02": decode_lwl02,
     "lt22222": decode_lt22222,
     "cpl03lb": decode_cpl03lb,
+    "ldds75": decode_ldds75,
 }
 
 

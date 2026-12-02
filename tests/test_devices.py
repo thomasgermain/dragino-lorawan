@@ -7,7 +7,7 @@ from unittest.mock import Mock
 from lorawan_connection import DeviceDescriptor, GatewayReception, UplinkEvent
 from lorawan_connection.mock import MockConnection
 
-from dragino_lorawan import CPL03LB, LHT65, LHT65N, LT22222, DraginoDevices
+from dragino_lorawan import CPL03LB, LDDS75, LHT65, LHT65N, LT22222, DraginoDevices
 
 T0 = datetime(2026, 1, 1, tzinfo=UTC)
 
@@ -249,3 +249,24 @@ def test_lt22222_io_reports(descriptor: DeviceDescriptor) -> None:
     )
     assert device.mode == 1
     assert device.voltage_count is None
+
+
+def test_ldds75_interrupt_at(descriptor: DeviceDescriptor) -> None:
+    """Timestamp interrupt-triggered readings and ignore older retransmissions."""
+    device = LDDS75(descriptor)
+    event = UplinkEvent(
+        descriptor=descriptor,
+        received_at=_seconds(2),
+        f_port=2,
+        data=bytes.fromhex("0cf20aef0100e501"),
+    )
+    device.handle_event(event)
+    assert device.interrupt_at == _seconds(2)
+    device.handle_event(
+        replace(event, received_at=_seconds(1), data=bytes.fromhex("0cf20aef0000e501"))
+    )
+    assert device.interrupt_at == _seconds(2)
+    device.handle_event(
+        replace(event, received_at=_seconds(3), data=bytes.fromhex("0cf20aef0000e501"))
+    )
+    assert device.interrupt_at is None

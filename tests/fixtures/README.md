@@ -14,6 +14,8 @@ checks that the Python decoders agree with them for every mapped field.
 | LWL02 | `vendors/dragino/codecs/lwl02.js` | [chirpstack/chirpstack-device-profiles@8e6f1d4](https://github.com/chirpstack/chirpstack-device-profiles/blob/8e6f1d4677de31ec0dd61d751c7d2a7ced620708/vendors/dragino/codecs/lwl02.js) |
 | LT22222 | `vendors/dragino/codecs/lt-22222-l.js` | [chirpstack/chirpstack-device-profiles@8e6f1d4](https://github.com/chirpstack/chirpstack-device-profiles/blob/8e6f1d4677de31ec0dd61d751c7d2a7ced620708/vendors/dragino/codecs/lt-22222-l.js) |
 | CPL03LB | `vendors/dragino/codecs/cpl03-lb.js` | [chirpstack/chirpstack-device-profiles@8e6f1d4](https://github.com/chirpstack/chirpstack-device-profiles/blob/8e6f1d4677de31ec0dd61d751c7d2a7ced620708/vendors/dragino/codecs/cpl03-lb.js) |
+| LDDS75 | `vendors/dragino/codecs/ldds75.js` | [chirpstack/chirpstack-device-profiles@8e6f1d4](https://github.com/chirpstack/chirpstack-device-profiles/blob/8e6f1d4677de31ec0dd61d751c7d2a7ced620708/vendors/dragino/codecs/ldds75.js) |
+| LDDS75_V1 | `vendor/dragino/ldds75.js` (5-byte frames before v1.1.4) | [TheThingsNetwork/lorawan-devices@1839d95](https://github.com/TheThingsNetwork/lorawan-devices/blob/1839d95018b804d3aa6112786b9a1b31a60efeb2/vendor/dragino/ldds75.js) |
 
 The TTN copy of the CPL03-LB codec is not used because it is stored with
 literal `\n` escapes and does not parse.
@@ -38,5 +40,8 @@ python scripts/generate_reference.py path/to/chirpstack-device-profiles path/to/
   to an empty payload. 7-byte frames without a probe, and 11-byte interrupt
   frames without a counter, are decoded here but left undefined by the
   reference codec, so they are covered by unit tests instead.
+- LDDS75 distances of 20 mm or less (no sensor or invalid reading) are `None`.
+  The v1.1.4+ codec reads 8-byte frames only and the older codec 5-byte frames
+  only; the Python decoder accepts both.
 - Reference-only fields such as frequency band, uplink interval, and trigger
   flags are listed in `IGNORED` in `tests/test_reference.py`.

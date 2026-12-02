@@ -351,6 +351,109 @@
     }
   },
   {
+    "family": "LDDS75",
+    "f_port": 2,
+    "payload": "0cf20aef0000e501",
+    "name": "probe",
+    "expected": {
+      "data": {
+        "Bat": 3.314,
+        "Distance": 2799,
+        "Interrupt_flag": 0,
+        "TempC_DS18B20": "22.90",
+        "Sensor_flag": 1
+      }
+    }
+  },
+  {
+    "family": "LDDS75",
+    "f_port": 2,
+    "payload": "4cf20aef01ff9c01",
+    "name": "negative-probe-interrupt",
+    "expected": {
+      "data": {
+        "Bat": 3.314,
+        "Distance": 2799,
+        "Interrupt_flag": 1,
+        "TempC_DS18B20": "-10.00",
+        "Sensor_flag": 1
+      }
+    }
+  },
+  {
+    "family": "LDDS75",
+    "f_port": 2,
+    "payload": "0cf2000000000000",
+    "name": "no-sensor",
+    "expected": {
+      "data": {
+        "Bat": 3.314,
+        "Distance": "No Sensor",
+        "Interrupt_flag": 0,
+        "TempC_DS18B20": "0.00",
+        "Sensor_flag": 0
+      }
+    }
+  },
+  {
+    "family": "LDDS75",
+    "f_port": 2,
+    "payload": "0cf2001400000001",
+    "name": "invalid-reading",
+    "expected": {
+      "data": {
+        "Bat": 3.314,
+        "Distance": "Invalid Reading",
+        "Interrupt_flag": 0,
+        "TempC_DS18B20": "0.00",
+        "Sensor_flag": 1
+      }
+    }
+  },
+  {
+    "family": "LDDS75",
+    "f_port": 2,
+    "payload": "0cf21d4c00000001",
+    "name": "max-range",
+    "expected": {
+      "data": {
+        "Bat": 3.314,
+        "Distance": 7500,
+        "Interrupt_flag": 0,
+        "TempC_DS18B20": "0.00",
+        "Sensor_flag": 1
+      }
+    }
+  },
+  {
+    "family": "LDDS75_V1",
+    "f_port": 2,
+    "payload": "0b450fa000",
+    "name": "reading",
+    "expected": {
+      "data": {
+        "Node_type": "LDDS75",
+        "Bat": 2.885,
+        "Distance": 4000,
+        "Interrupt_status": 0
+      }
+    }
+  },
+  {
+    "family": "LDDS75_V1",
+    "f_port": 2,
+    "payload": "0b4501f401",
+    "name": "interrupt",
+    "expected": {
+      "data": {
+        "Node_type": "LDDS75",
+        "Bat": 2.885,
+        "Distance": 500,
+        "Interrupt_status": 1
+      }
+    }
+  },
+  {
     "family": "LDS02",
     "f_port": 10,
     "payload": "8bd00100000500000701",

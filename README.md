@@ -144,6 +144,10 @@ Tests include reference outputs from the vendor JavaScript codecs for every
 decoder family, and malformed, partial, and out-of-order messages.
 See [fixture provenance and regeneration](tests/fixtures/README.md).
 
+Release Please automatically dispatches the PyPI publishing workflow after creating
+a release. To retry a missed publication, run `Publish to PyPI` from GitHub Actions
+with the release tag as `release_tag`.
+
 ## License
 
 Apache-2.0. See [NOTICE](NOTICE) for attribution.

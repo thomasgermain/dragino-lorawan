@@ -12,7 +12,7 @@ This library powers the
 | LDS02 | Door and combined leak state, alarm, opening and EDC counts, duration, battery | Interval, count reset, event reporting, timeout; see [LDS02 protocol](docs/devices/lds02.md) | ChirpStack, TTS |
 | LWL02 | Water leak, combined contact, alarm, event count, last leak duration, battery | Interval, reset count, event reporting; see [LWL02 protocol](docs/devices/lwl02.md) | ChirpStack, TTS |
 | LHT65 | Temperature, humidity, battery, external probe readings | — | TTS |
-| LHT65N | Temperature, humidity, battery, external probe/sensor readings, firmware | Request device status | ChirpStack |
+| LHT65N | Temperature, humidity, battery, external probes, counts, time, alarm configuration, firmware | Interval, confirmed uplinks, probe mode, count, ID reporting, time sync; see [LHT65N protocol](docs/devices/lht65n.md) | ChirpStack |
 | LHT52 | Temperature, humidity, external probe and time, battery and firmware from status reports | Reporting interval, confirmed uplinks, status and probe ID requests; see [LHT52 protocol](docs/devices/lht52.md) | TTS |
 | CPL03-LB | Single contact/alarm, three pulse counters or contact inputs, directional people counts, configuration, battery, firmware | See [CPL03-LB protocol](docs/devices/cpl03-lb.md) | ChirpStack, TTS |
 | LDDS75 | Distance, battery, interrupt, DS18B20 temperature, sensor detection | — | ChirpStack, TTS |

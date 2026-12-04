@@ -34,8 +34,9 @@ python scripts/generate_reference.py path/to/chirpstack-device-profiles path/to/
 
 ## Intentional deviations
 
-- Datalog, configuration, probe-ID and trigger-mode frames are not
-  measurements and decode to an empty payload.
+- Datalog, configuration, probe-ID and trigger-mode frames generally are not
+  measurements. CPL03-LB configuration is decoded separately; history frames
+  are not decoded as live readings.
 - Frames rejected by the reference codecs raise `ValueError`.
 - LHT65 humidity outside 0–100 % is rejected rather than reported.
 - A disconnected LHT65 or LHT65N probe (`0x7FFF`) is reported as `None`
@@ -53,5 +54,5 @@ python scripts/generate_reference.py path/to/chirpstack-device-profiles path/to/
 - LSE01 negative soil temperatures use two's complement; the reference codecs
   subtract `0xFFFF` and are one count high, so the cases avoid them. MOD=1
   raw soil values are cleared rather than reported.
-- Reference-only fields such as frequency band, uplink interval, and trigger
-  flags are listed in `IGNORED` in `tests/test_reference.py`.
+- Reference-only fields such as frequency-band labels and some uplink
+  intervals are listed in `IGNORED` in `tests/test_reference.py`.

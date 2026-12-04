@@ -8,7 +8,6 @@ from lorawan_connection import DeviceDescriptor, GatewayReception, UplinkEvent
 from lorawan_connection.mock import MockConnection
 
 from dragino_lorawan import (
-    CPL03LB,
     LDDS75,
     LHT65,
     LHT65N,
@@ -77,87 +76,6 @@ def test_signal_quality(descriptor: DeviceDescriptor) -> None:
         )
     )
     assert device.rssi == -80
-
-
-def test_cpl03lb_partial_and_stale_updates(descriptor: DeviceDescriptor) -> None:
-    """Retain independent reports and reject older values without notifying."""
-    device = CPL03LB(descriptor)
-    notified = Mock()
-    device.add_update_listener(notified)
-    event = UplinkEvent(
-        descriptor=descriptor,
-        received_at=T0,
-        f_port=2,
-        data=bytes.fromhex("0300000200003c00000000"),
-    )
-    device.handle_event(event)
-    status = replace(
-        event, received_at=_seconds(2), f_port=5, data=bytes.fromhex("20011101ff0b45")
-    )
-    device.handle_event(status)
-    # A status report must not suppress a delayed but newer contact reading.
-    contact = replace(event, received_at=_seconds(1), data=bytes(11))
-    device.handle_event(contact)
-    assert device.contact_open is False
-    assert device.pulse_count == 0
-    assert device.battery_voltage == 2.885
-    assert device.firmware_version == "1.1.1"
-    assert notified.call_count == 3
-    for ignored in (
-        event,
-        replace(status, received_at=T0),
-        replace(status, data=b""),
-        replace(status, f_port=99),
-    ):
-        device.handle_event(ignored)
-    assert notified.call_count == 3
-    device.close()
-    device.handle_event(replace(event, received_at=status.received_at))
-    assert notified.call_count == 3
-    assert device.contact_open is False
-
-
-def test_cpl03lb_mode_changes(descriptor: DeviceDescriptor) -> None:
-    """Clear all inactive-mode readings, including stale interrupt levels."""
-    device = CPL03LB(descriptor)
-    event = UplinkEvent(descriptor=descriptor, received_at=T0, f_port=7, data=b"\x00")
-    device.handle_event(event)
-    assert device.work_mode == "interrupt"
-    assert device.pa8_open is True
-    single = replace(
-        event,
-        received_at=_seconds(1),
-        f_port=2,
-        data=bytes.fromhex("0300000200003c00000000"),
-    )
-    device.handle_event(single)
-    assert device.work_mode == "cpl01"
-    assert device.contact_open is True
-    assert device.pa8_open is None
-    assert device.pa8_count is None
-    pulse = replace(
-        event,
-        received_at=_seconds(2),
-        f_port=6,
-        data=bytes.fromhex("08000005000006000007"),
-    )
-    device.handle_event(pulse)
-    assert device.work_mode == "cpl03"
-    assert device.pa8_count == 5
-    assert device.contact_open is None
-    assert device.alarm is None
-    assert device.pulse_count is None
-    assert device.last_duration is None
-    device.handle_event(single)
-    device.handle_event(event)
-    assert device.work_mode == "cpl03"
-    assert device.pa8_count == 5
-    assert device.pa8_open is None
-    device.handle_event(replace(event, received_at=_seconds(3)))
-    assert device.work_mode == "interrupt"
-    assert device.pa8_count is None
-    assert device.pa8_open is True
-    assert device.counts_are_cumulative is None
 
 
 async def test_lht65n_status(descriptor: DeviceDescriptor) -> None:

@@ -14,7 +14,7 @@ This library powers the
 | LHT65 | Temperature, humidity, battery, external probe readings | — | TTS |
 | LHT65N | Temperature, humidity, battery, external probe/sensor readings, firmware | Request device status | ChirpStack |
 | LHT52 | Temperature, humidity, external probe temperature, battery and firmware from status reports | — | TTS |
-| CPL03-LB | Single contact/alarm, three pulse counters or contact inputs, durations, battery, firmware | Request device status | ChirpStack, TTS |
+| CPL03-LB | Single contact/alarm, three pulse counters or contact inputs, directional people counts, configuration, battery, firmware | See [CPL03-LB protocol](docs/devices/cpl03-lb.md) | ChirpStack, TTS |
 | LDDS75 | Distance, battery, interrupt, DS18B20 temperature, sensor detection | — | ChirpStack, TTS |
 | LSE01 | Soil moisture, soil temperature, soil conductivity, DS18B20 temperature, battery, interrupt | — | TTS |
 
@@ -115,8 +115,10 @@ print(payload.values["temperature"], payload.values["external_temperature"])
 # 28.29 27.81
 ```
 
-Direct decoding raises `ValueError` for malformed frames. Configuration, datalog,
-and other non-measurement frames decode to an empty payload. Live models discard
+Direct decoding raises `ValueError` for malformed frames. Depending on the model,
+configuration, datalog, and other non-measurement frames may decode to an empty
+payload. CPL03-LB configuration is decoded; its historical reports are not
+supported. See [CPL03-LB protocol](docs/devices/cpl03-lb.md). Live models discard
 malformed payloads atomically. Partial updates retain other readings, and older
 uplinks cannot replace newer values. Absent or disconnected readings are `None`.
 
@@ -148,6 +150,8 @@ To add a device:
 3. Implement `model.py` with the properties, commands, and `decode` override.
 4. Import and register the model in `DraginoDevices.DEVICES` and the package
    `__all__`, and add device tests under `tests/devices/`.
+5. Document protocol details that go beyond the README table, such as
+   configuration readback and command vectors, in `docs/devices/<device>.md`.
 
 Import models from `dragino_lorawan`, and decoder functions or constants from
 the device's `decode.py`.

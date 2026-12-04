@@ -2,6 +2,7 @@
 
 from datetime import datetime
 import logging
+import re
 from typing import ClassVar, override
 
 from lorawan_connection import (
@@ -64,6 +65,32 @@ class DraginoDevice(Device):
         value = (self.metadata if metadata else self.values).get(name)
         return value if isinstance(value, str) else None
 
+    def _firmware_version_tuple(self) -> tuple[int, int, int] | None:
+        """Parse a reported semantic firmware version, if available."""
+        firmware = self._str("firmware_version", metadata=True)
+        if firmware is None:
+            return None
+        match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", firmware)
+        if match is None:
+            return None
+        return int(match[1]), int(match[2]), int(match[3])
+
+    def _supports_firmware(self, minimum: tuple[int, int, int]) -> bool | None:
+        """Compare reported firmware to a minimum; unknown firmware stays unknown."""
+        version = self._firmware_version_tuple()
+        return version >= minimum if version is not None else None
+
+    def _require_firmware(self, minimum: tuple[int, int, int]) -> None:
+        """Raise unless a reported firmware version meets the given minimum."""
+        supported = self._supports_firmware(minimum)
+        if supported is None:
+            raise RuntimeError("Command requires a recognized firmware version")
+        if not supported:
+            raise RuntimeError(
+                "Command requires firmware "
+                f"{'.'.join(str(part) for part in minimum)} or newer"
+            )
+
     @override
     def handle_event(self, event: DeviceEvent) -> None:
         if self.closed or event.type != EventType.UPLINK:
@@ -78,15 +105,19 @@ class DraginoDevice(Device):
                 "Ignoring %s uplink on port %s: %s", self.model_name, event.f_port, err
             )
             return
+        if self._apply_payload(payload, event.received_at):
+            self.notify()
+
+    def _apply_payload(self, payload: DecodedPayload, received_at: datetime) -> bool:
+        """Merge decoded fields before notifying observers."""
         changed = self._merge(
-            self.values, self._value_times, payload.values, event.received_at
+            self.values, self._value_times, payload.values, received_at
         )
         if self._merge(
-            self.metadata, self._metadata_times, payload.metadata, event.received_at
+            self.metadata, self._metadata_times, payload.metadata, received_at
         ):
             changed = True
-        if changed:
-            self.notify()
+        return changed
 
     @staticmethod
     def _merge(

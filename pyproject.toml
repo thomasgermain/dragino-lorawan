@@ -33,6 +33,9 @@ Issues = "https://github.com/tomfrenzel/dragino-lorawan/issues"
 requires = ["uv_build>=0.8.4,<0.14.0"]
 build-backend = "uv_build"
 
+[tool.uv.build-backend]
+source-include = ["docs/**"]
+
 [dependency-groups]
 dev = ["pytest>=9", "pytest-asyncio>=1", "pytest-cov>=6", "ruff>=0.11", "mypy>=1.19"]
 

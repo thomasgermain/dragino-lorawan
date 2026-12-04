@@ -15,7 +15,7 @@ This library powers the
 | LHT65N | Temperature, humidity, battery, external probes, counts, time, alarm configuration, firmware | Interval, confirmed uplinks, probe mode, count, ID reporting, time sync; see [LHT65N protocol](docs/devices/lht65n.md) | ChirpStack |
 | LHT52 | Temperature, humidity, external probe and time, battery and firmware from status reports | Reporting interval, confirmed uplinks, status and probe ID requests; see [LHT52 protocol](docs/devices/lht52.md) | TTS |
 | CPL03-LB | Single contact/alarm, three pulse counters or contact inputs, directional people counts, configuration, battery, firmware | See [CPL03-LB protocol](docs/devices/cpl03-lb.md) | ChirpStack, TTS |
-| LDDS75 | Distance, battery, interrupt, DS18B20 temperature, sensor detection | — | ChirpStack, TTS |
+| LDDS75 | Distance, battery, interrupt, DS18B20 temperature, sensor detection | Reporting interval; see [LDDS75 protocol](docs/devices/ldds75.md) | ChirpStack, TTS |
 | LSE01 | Calibrated or raw soil moisture/temperature/conductivity, DS18B20 temperature, battery, interrupt, firmware | Reporting interval, confirmed uplinks, raw/calibrated mode; see [LSE01 protocol](docs/devices/lse01.md) | TTS |
 
 Every model also exposes `rssi` and `snr` from the strongest gateway reception of

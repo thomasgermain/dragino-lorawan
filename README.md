@@ -9,7 +9,7 @@ This library powers the
 | Model | Readings | Commands | Automatic discovery |
 | --- | --- | --- | --- |
 | LT-22222-L | Relays, digital outputs/inputs, voltages, currents, counters, firmware | Set relay, set digital output | ChirpStack, TTS |
-| LDS02 | Door state, open alarm, event count, last opening duration, battery | — | ChirpStack, TTS |
+| LDS02 | Door and combined leak state, alarm, opening and EDC counts, duration, battery | Interval, count reset, event reporting, timeout; see [LDS02 protocol](docs/devices/lds02.md) | ChirpStack, TTS |
 | LWL02 | Water leak, combined contact, alarm, event count, last leak duration, battery | Interval, reset count, event reporting; see [LWL02 protocol](docs/devices/lwl02.md) | ChirpStack, TTS |
 | LHT65 | Temperature, humidity, battery, external probe readings | — | TTS |
 | LHT65N | Temperature, humidity, battery, external probe/sensor readings, firmware | Request device status | ChirpStack |
@@ -123,7 +123,7 @@ malformed payloads atomically. Partial updates retain other readings, and older
 uplinks cannot replace newer values. Absent or disconnected readings are `None`.
 
 Downlink commands require an API key with downlink write permission. LT-22222-L
-relay and digital-output commands wait for acknowledgement; LWL02, LHT65N, and
+relay and digital-output commands wait for acknowledgement; LDS02, LWL02, LHT65N, and
 CPL03-LB commands are queued for the device's next receive window.
 
 ## Development

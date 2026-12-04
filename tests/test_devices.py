@@ -12,7 +12,7 @@ from dragino_lorawan import (
     LHT65,
     LHT65N,
     LSE01,
-    LT22222,
+    LT22222L,
     DraginoDevices,
 )
 
@@ -120,9 +120,9 @@ async def test_lht65n_status(descriptor: DeviceDescriptor) -> None:
     collection.close()
 
 
-def test_lt22222_status(descriptor: DeviceDescriptor) -> None:
+def test_lt22222l_status(descriptor: DeviceDescriptor) -> None:
     """Keep the firmware version separate from I/O readings."""
-    device = LT22222(descriptor)
+    device = LT22222L(descriptor)
     notified = Mock()
     device.add_update_listener(notified)
     # EU868, no sub-band, firmware 1.1.3, 600 s interval.
@@ -148,9 +148,9 @@ def test_lt22222_status(descriptor: DeviceDescriptor) -> None:
     assert notified.call_count == 1
 
 
-def test_lt22222_io_reports(descriptor: DeviceDescriptor) -> None:
+def test_lt22222l_io_reports(descriptor: DeviceDescriptor) -> None:
     """Expose channel readings as dictionaries and ignore trigger reports."""
-    device = LT22222(descriptor)
+    device = LT22222L(descriptor)
     event = UplinkEvent(
         descriptor=descriptor,
         received_at=T0,

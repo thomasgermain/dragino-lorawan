@@ -11,7 +11,7 @@ from .devices.lht52 import LHT52
 from .devices.lht65 import LHT65
 from .devices.lht65n import LHT65N
 from .devices.lse01 import LSE01
-from .devices.lt22222 import LT22222
+from .devices.lt22222l import LT22222L
 from .devices.lwl02 import LWL02
 from .payload import DecodedPayload, Value
 
@@ -19,7 +19,7 @@ from .payload import DecodedPayload, Value
 class DraginoDevices(DeviceCollection[DraginoDevice]):
     """Discover Dragino devices using official catalog identities."""
 
-    DEVICES = (LT22222, LHT65, LHT65N, LHT52, LDS02, LWL02, CPL03LB, LDDS75, LSE01)
+    DEVICES = (LT22222L, LHT65, LHT65N, LHT52, LDS02, LWL02, CPL03LB, LDDS75, LSE01)
 
 
 __all__ = [
@@ -30,7 +30,7 @@ __all__ = [
     "LHT65",
     "LHT65N",
     "LSE01",
-    "LT22222",
+    "LT22222L",
     "LWL02",
     "VENDOR_ID",
     "ContactDevice",

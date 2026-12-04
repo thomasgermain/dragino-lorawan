@@ -8,7 +8,7 @@ This library powers the
 
 | Model | Readings | Commands | Automatic discovery |
 | --- | --- | --- | --- |
-| LT-22222-L | Relays, digital outputs/inputs, voltages, currents, counters, firmware | Set relay, set digital output | ChirpStack, TTS |
+| LT22222-L | Relays, digital outputs/inputs, voltages, currents, counters, trigger flags, firmware and TDC | I/O, modes, triggers, counts and interval; see [LT22222-L protocol](docs/devices/lt22222-l.md) | ChirpStack, TTS |
 | LDS02 | Door and combined leak state, alarm, opening and EDC counts, duration, battery | Interval, count reset, event reporting, timeout; see [LDS02 protocol](docs/devices/lds02.md) | ChirpStack, TTS |
 | LWL02 | Water leak, combined contact, alarm, event count, last leak duration, battery | Interval, reset count, event reporting; see [LWL02 protocol](docs/devices/lwl02.md) | ChirpStack, TTS |
 | LHT65 | Temperature, humidity, battery, external probes, counts, timestamp | Interval, evidence-gated external mode, mode-7 count; see [LHT65 protocol](docs/devices/lht65.md) | TTS |
@@ -67,7 +67,7 @@ JSON output. Run `dragino-lorawan --help` for all options.
 
 ```python
 from lorawan_connection.backend.chirpstack import ChirpStackConnection
-from dragino_lorawan import LT22222, DraginoDevices
+from dragino_lorawan import LT22222L, DraginoDevices
 
 
 async def switch_relay(
@@ -86,7 +86,7 @@ async def switch_relay(
         await devices.async_setup()
         for device in devices.devices.values():
             print(device.descriptor.name, device.model_name)
-            if isinstance(device, LT22222):
+            if isinstance(device, LT22222L):
                 await device.async_set_relay(1, True)
     finally:
         devices.close()
@@ -100,7 +100,7 @@ to receive live readings. Values remain `None` until the device reports them.
 ### Reading values
 
 Model properties such as `LHT65.temperature`, `LDS02.active`, and
-`LT22222.relays` remain available. All models also expose the latest decoded
+`LT22222L.relays` remain available. All models also expose the latest decoded
 `values` and device `metadata` (such as `firmware_version`) as dictionaries, and
 `device.value(name)` reads a single value.
 
@@ -122,9 +122,10 @@ supported. See [CPL03-LB protocol](docs/devices/cpl03-lb.md). Live models discar
 malformed payloads atomically. Partial updates retain other readings, and older
 uplinks cannot replace newer values. Absent or disconnected readings are `None`.
 
-Downlink commands require an API key with downlink write permission. LT-22222-L
-relay and digital-output commands wait for acknowledgement; LDS02, LWL02, LHT65N, and
-CPL03-LB commands are queued for the device's next receive window.
+Downlink commands require an API key with downlink write permission. LT22222-L
+relay and digital-output commands wait for acknowledgement; its other commands
+are queued without waiting. LDS02, LWL02, LHT65N, and CPL03-LB commands are
+queued for the device's next receive window.
 
 ## Development
 

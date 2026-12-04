@@ -7,14 +7,14 @@ from lorawan_connection import DeviceDescriptor
 from lorawan_connection.mock import MockConnection
 import pytest
 
-from dragino_lorawan import LT22222
+from dragino_lorawan import LT22222L
 from dragino_lorawan.__main__ import main
 
 
 @pytest.mark.parametrize("backend", ["chirpstack", "tts"])
 def test_list_devices(backend: str, capsys: pytest.CaptureFixture[str]) -> None:
     """Both backend selections list supported devices and close the connection."""
-    brand_id, model_id = LT22222.identifiers[backend]
+    brand_id, model_id = LT22222L.identifiers[backend]
     descriptor = DeviceDescriptor(
         network_id="network",
         dev_eui="0201010101010101",
@@ -48,7 +48,7 @@ def test_list_devices(backend: str, capsys: pytest.CaptureFixture[str]) -> None:
         main()
     assert connect.call_args.args[0].backend == backend
     data = json.loads(capsys.readouterr().out)
-    assert data["model"] == "LT22222"
+    assert data["model"] == "LT22222L"
     assert data["name"] == "Pump house"
     assert data["state"]["relays"] == {"1": None, "2": None}
     connection.close.assert_awaited_once_with()

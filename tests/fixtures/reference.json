@@ -890,7 +890,7 @@
     }
   },
   {
-    "family": "LT22222",
+    "family": "LT22222L",
     "f_port": 2,
     "payload": "05dcff060fa04e208a0041",
     "name": "mode-1",
@@ -912,7 +912,7 @@
     }
   },
   {
-    "family": "LT22222",
+    "family": "LT22222L",
     "f_port": 2,
     "payload": "05dcff060fa04e20750001",
     "name": "mode-1-lt33222",
@@ -936,7 +936,7 @@
     }
   },
   {
-    "family": "LT22222",
+    "family": "LT22222L",
     "f_port": 2,
     "payload": "0000000a0000000bc00042",
     "name": "mode-2",
@@ -955,7 +955,7 @@
     }
   },
   {
-    "family": "LT22222",
+    "family": "LT22222L",
     "f_port": 2,
     "payload": "ffffffff00000001000042",
     "name": "mode-2-max",
@@ -974,7 +974,7 @@
     }
   },
   {
-    "family": "LT22222",
+    "family": "LT22222L",
     "f_port": 2,
     "payload": "000000070fa0ff9c010043",
     "name": "mode-3",
@@ -994,7 +994,7 @@
     }
   },
   {
-    "family": "LT22222",
+    "family": "LT22222L",
     "f_port": 2,
     "payload": "00000009000000204a0044",
     "name": "mode-4",
@@ -1013,7 +1013,7 @@
     }
   },
   {
-    "family": "LT22222",
+    "family": "LT22222L",
     "f_port": 2,
     "payload": "05dc07d00fa0002a020045",
     "name": "mode-5",
@@ -1034,7 +1034,7 @@
     }
   },
   {
-    "family": "LT22222",
+    "family": "LT22222L",
     "f_port": 5,
     "payload": "01ff0160000258",
     "name": "status-manual",
@@ -1048,7 +1048,7 @@
     }
   },
   {
-    "family": "LT22222",
+    "family": "LT22222L",
     "f_port": 5,
     "payload": "0208f2ab0004b0",
     "name": "status-two-digit",
@@ -1062,7 +1062,7 @@
     }
   },
   {
-    "family": "LT22222",
+    "family": "LT22222L",
     "f_port": 5,
     "payload": "0fff0161000258",
     "name": "status-as923-4",

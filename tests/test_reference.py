@@ -15,7 +15,7 @@ from dragino_lorawan import (
     LHT65,
     LHT65N,
     LSE01,
-    LT22222,
+    LT22222L,
     LWL02,
     DraginoDevice,
 )
@@ -28,7 +28,7 @@ MODELS: dict[str, type[DraginoDevice]] = {
     "LHT65N": LHT65N,
     "LDS02": LDS02,
     "LWL02": LWL02,
-    "LT22222": LT22222,
+    "LT22222L": LT22222L,
     "CPL03LB": CPL03LB,
     "LDDS75": LDDS75,
     "LDDS75_V1": LDDS75,
@@ -108,7 +108,7 @@ MAPPINGS: dict[str, dict[str, tuple[str, Callable[[Any], Any]]]] = {
         "LAST_WATER_LEAK_DURATION": ("last_duration", same),
         "ALARM": ("alarm", bool),
     },
-    "LT22222": {
+    "LT22222L": {
         "RO1_status": ("relay_1", equals("ON")),
         "RO2_status": ("relay_2", equals("ON")),
         # The codec reports a set output bit as a low level.
@@ -214,7 +214,7 @@ IGNORED = {
     },
     "LDS02": {"Node_type", "MOD", "WATER_LEAK_STATUS"},
     "LWL02": {"Node_type", "MOD", "DOOR_OPEN_STATUS"},
-    "LT22222": {
+    "LT22222L": {
         "Hardware_mode",
         "Work_mode",
         "First_status",

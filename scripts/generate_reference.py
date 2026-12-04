@@ -18,7 +18,7 @@ sources = {
     "LHT65N": args.chirpstack / "vendors/dragino/codecs/lht65n.js",
     "LDS02": args.chirpstack / "vendors/dragino/codecs/lds02.js",
     "LWL02": args.chirpstack / "vendors/dragino/codecs/lwl02.js",
-    "LT22222": args.chirpstack / "vendors/dragino/codecs/lt-22222-l.js",
+    "LT22222L": args.chirpstack / "vendors/dragino/codecs/lt-22222-l.js",
     "CPL03LB": args.chirpstack / "vendors/dragino/codecs/cpl03-lb.js",
     "LDDS75": args.chirpstack / "vendors/dragino/codecs/ldds75.js",
     "LDDS75_V1": args.lorawan_devices / "vendor/dragino/ldds75.js",
@@ -129,7 +129,7 @@ for f_port, payload, name in (
     (5, "0208f2ab0004b0", "status-two-digit"),
     (5, "0fff0161000258", "status-as923-4"),
 ):
-    add("LT22222", f_port, payload, name)
+    add("LT22222L", f_port, payload, name)
 for f_port, payload, name in (
     (2, "37ffffff010203ffffffff", "single-max"),
     (2, "0000000200003c00000000", "single"),

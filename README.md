@@ -126,10 +126,31 @@ CPL03-LB commands are queued for the device's next receive window.
 
 ## Development
 
-All payload decoders live in `src/dragino_lorawan/decoders.py`, with separate
-functions for LHT65, LHT65N, LHT52, LDS02, LWL02, CPL03-LB, LDDS75, LSE01, and
-LT-22222-L. Live device handling remains in `device.py`, model properties and
-commands in `models.py`, and the shared decoded payload types in `payload.py`.
+Each supported device has a subpackage in `src/dragino_lorawan/devices/`:
+
+- `decode.py` contains a pure decoder and its protocol constants. It imports only
+  from `payload.py` and, when genuinely needed, an older variant's decoder.
+- `model.py` contains the model, its properties and downlink commands, and its
+  `decode` classmethod.
+- `__init__.py` explicitly exports the model and any public capability or helper
+  classes.
+
+Shared live-device handling and `VENDOR_ID` live in `device.py`, decoded payload
+types and helpers in `payload.py`, and the shared contact model in
+`devices/contact.py`. Code shared by multiple devices belongs in these or another
+shared module, not in an unrelated device's folder. Cross-device imports are
+restricted to newer variants importing older variants, without cycles.
+
+To add a device:
+
+1. Create its subpackage and export its public model and helper classes.
+2. Implement the pure `decode.py`, including its protocol constants.
+3. Implement `model.py` with the properties, commands, and `decode` override.
+4. Import and register the model in `DraginoDevices.DEVICES` and the package
+   `__all__`, and add device tests under `tests/devices/`.
+
+Import models from `dragino_lorawan`, and decoder functions or constants from
+the device's `decode.py`.
 
 ```sh
 uv sync

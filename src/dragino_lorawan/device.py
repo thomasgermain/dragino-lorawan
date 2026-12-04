@@ -1,9 +1,8 @@
 """Merge Dragino uplinks while preserving partial and out-of-order readings."""
 
-from collections.abc import Callable
 from datetime import datetime
 import logging
-from typing import ClassVar, Literal, override
+from typing import ClassVar, override
 
 from lorawan_connection import (
     Device,
@@ -13,51 +12,17 @@ from lorawan_connection import (
     UplinkEvent,
 )
 
-from .decoders import (
-    decode_cpl03lb,
-    decode_ldds75,
-    decode_lds02,
-    decode_lht52,
-    decode_lht65,
-    decode_lht65n,
-    decode_lse01,
-    decode_lt22222,
-    decode_lwl02,
-)
 from .payload import DecodedPayload, Value
 
+VENDOR_ID = 676
+
 _LOGGER = logging.getLogger(__name__)
-
-type DecoderProtocol = Literal[
-    "lht65",
-    "lht65n",
-    "lds02",
-    "lwl02",
-    "lt22222",
-    "cpl03lb",
-    "ldds75",
-    "lht52",
-    "lse01",
-]
-
-_DECODERS: dict[DecoderProtocol, Callable[[int, bytes], DecodedPayload]] = {
-    "lht65": decode_lht65,
-    "lht65n": decode_lht65n,
-    "lds02": decode_lds02,
-    "lwl02": decode_lwl02,
-    "lt22222": decode_lt22222,
-    "cpl03lb": decode_cpl03lb,
-    "ldds75": decode_ldds75,
-    "lht52": decode_lht52,
-    "lse01": decode_lse01,
-}
 
 
 class DraginoDevice(Device):
     """Latest decoded values and metadata, plus the link quality of each uplink."""
 
     model_name: ClassVar[str]
-    _protocol: ClassVar[DecoderProtocol]
     _ports: ClassVar[tuple[int, ...]]
 
     def __init__(self, descriptor: DeviceDescriptor) -> None:
@@ -73,7 +38,7 @@ class DraginoDevice(Device):
     @classmethod
     def decode(cls, f_port: int, data: bytes) -> DecodedPayload:
         """Decode one complete payload; malformed frames raise ValueError."""
-        return _DECODERS[cls._protocol](f_port, data)
+        raise NotImplementedError
 
     def value(self, name: str) -> Value:
         """Read a decoded value, or None before it arrives or when not reported."""

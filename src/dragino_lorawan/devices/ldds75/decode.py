@@ -1,0 +1,22 @@
+"""Decode LDDS75 uplinks."""
+
+from ...payload import DecodedPayload, Value, signed, unsigned
+
+
+def decode_ldds75(f_port: int, data: bytes) -> DecodedPayload:
+    """Decode a 5-byte (before v1.1.4) or 8-byte distance reading."""
+    if f_port != 2:
+        return DecodedPayload()
+    if len(data) not in (5, 8):
+        raise ValueError("Invalid LDDS75 frame length")
+    distance = unsigned(data[2:4])
+    values: dict[str, Value] = {
+        "battery_voltage": (unsigned(data[:2]) & 0x3FFF) / 1000,
+        # 0 reports a missing sensor and 20 an invalid (out-of-range) reading.
+        "distance": distance if distance > 20 else None,
+        "interrupt": bool(data[4]),
+    }
+    if len(data) == 8:
+        values["temperature"] = signed(data[5:7], 10)
+        values["sensor_detected"] = bool(data[7])
+    return DecodedPayload(values)

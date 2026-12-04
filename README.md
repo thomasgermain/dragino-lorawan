@@ -16,7 +16,7 @@ This library powers the
 | LHT52 | Temperature, humidity, external probe temperature, battery and firmware from status reports | — | TTS |
 | CPL03-LB | Single contact/alarm, three pulse counters or contact inputs, directional people counts, configuration, battery, firmware | See [CPL03-LB protocol](docs/devices/cpl03-lb.md) | ChirpStack, TTS |
 | LDDS75 | Distance, battery, interrupt, DS18B20 temperature, sensor detection | — | ChirpStack, TTS |
-| LSE01 | Soil moisture, soil temperature, soil conductivity, DS18B20 temperature, battery, interrupt | — | TTS |
+| LSE01 | Calibrated or raw soil moisture/temperature/conductivity, DS18B20 temperature, battery, interrupt, firmware | Reporting interval, confirmed uplinks, raw/calibrated mode; see [LSE01 protocol](docs/devices/lse01.md) | TTS |
 
 Every model also exposes `rssi` and `snr` from the strongest gateway reception of
 the latest uplink, when the connection reports gateway metadata.

@@ -20,6 +20,8 @@ def decode_lwl02(f_port: int, data: bytes) -> DecodedPayload:
         {
             "active": bool(data[0] & LWL02_STATUS_MASK),
             "battery_voltage": (unsigned(data[:2]) & 0x3FFF) / 1000,
+            "work_mode": "leak" if counters else "combined",
+            "door_open": None if counters else bool(data[0] & 0x80),
             "alarm": bool(data[9] & 1) if len(data) == 10 else None,
             "event_count": unsigned(data[3:6]) if counters else None,
             "last_duration": unsigned(data[6:9]) if counters else None,

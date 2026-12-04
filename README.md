@@ -10,7 +10,7 @@ This library powers the
 | --- | --- | --- | --- |
 | LT-22222-L | Relays, digital outputs/inputs, voltages, currents, counters, firmware | Set relay, set digital output | ChirpStack, TTS |
 | LDS02 | Door state, open alarm, event count, last opening duration, battery | — | ChirpStack, TTS |
-| LWL02 | Water leak, alarm, event count, last leak duration, battery | Reporting interval, reset count | ChirpStack, TTS |
+| LWL02 | Water leak, combined contact, alarm, event count, last leak duration, battery | Interval, reset count, event reporting; see [LWL02 protocol](docs/devices/lwl02.md) | ChirpStack, TTS |
 | LHT65 | Temperature, humidity, battery, external probe readings | — | TTS |
 | LHT65N | Temperature, humidity, battery, external probe/sensor readings, firmware | Request device status | ChirpStack |
 | LHT52 | Temperature, humidity, external probe temperature, battery and firmware from status reports | — | TTS |

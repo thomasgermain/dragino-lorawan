@@ -1,4 +1,4 @@
-# LHT65 protocol and integration contract
+# LHT65 protocol reference
 
 This reference covers the original LHT65, not the LHT65N/S or its other
 variants. It uses the [LHT65 manual][manual], [older manual][old-manual],
@@ -91,19 +91,13 @@ it, because the command may still have reached the network queue. There is no
 timer-based release, retry or persistence. A new model instance starts without
 a pending request.
 
-## Documented but not exposed
+## Unsupported commands
 
-| Feature | Minimum firmware; evidence | Reason |
-| --- | --- | --- |
-| Mode 0 and mode 7 selection | Section 3.2 lists `AT+EXT=7,<edge>` but no downlink example; mode 0 has none | The mode-7 edge downlink form is ambiguous because mode 8 uses `A2 08 01 <edge>` while `A2 07 02` sets the count. Opcode layouts are not guessed. |
-| Mode 8 count write | `AT+SETCNT` in section 2.4.12 | No documented four-byte count downlink; `A2` is documented as 2 to 5 bytes. |
-| Alarm mode, temperature limits and sampling | Since 1.5.0; firmware notes list `A5`, `A6`, `A7` | The reviewed sources do not establish complete downlink layouts and limits, and firmware cannot be verified. Alarm occurrence and enablement are not fabricated. |
-| Probe-ID upload, `A8 00` / `A8 01` | 1.8.0; section 3.3 | Probe-ID frames are not decoded. |
-| Status/configuration requests and firmware capabilities | Generic `26` commands depend on stack and device | Original-LHT65 model ID, report format and reliable version readback are not established. |
-| Clock setting, `28` sync mode, `29` sync interval | Datalog since 1.8.0; sections 3.7-3.9 | Timestamp writes are not observable as configuration and the original report does not establish complete clock semantics. |
-| History polling and storage management | Since 1.8.0; sections 2.6 and 3.7 | No shared history-event API; polling, decoding and destructive storage clearing are not exposed. |
-| Confirmed uplinks, retry and online detection | Firmware notes: changed in 1.9.0 | Command lengths changed with firmware, which cannot be reliably established here. |
-| Other radio/identity/security/maintenance | Manual and generic commands | Region, credentials, resets, OTA, BLE/UART, sleep, rejoin and raw commands are intentionally outside ordinary application controls. Opcode `07` also differs across firmware generations. |
+Only the commands listed above are implemented. Mode 0/7 selection, mode-8
+count writes, alarm configuration, probe-ID upload, history and clock
+management, confirmed-uplink settings, radio configuration, reset, and
+firmware maintenance are not exposed. Some documented command formats are
+ambiguous or lack reliable readback; there is no arbitrary raw-command API.
 
 ## Transport
 

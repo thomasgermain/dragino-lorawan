@@ -1,4 +1,4 @@
-# LDDS75 protocol and integration contract
+# LDDS75 protocol reference
 
 This reference covers the LDDS75 distance sensor. The [LDDS75
 manual][manual] and [older manual][old-manual] are cross-checked against the
@@ -47,23 +47,13 @@ booleans. The manual does not state a minimum firmware version for TDC.
 Queueing, transmission, or acknowledgment does not update reported
 properties or prove that a command was applied.
 
-## Documented but not exposed
+## Unsupported commands
 
-* Interrupt mode (`06` + uint24, values 0 disabled, 1 both edges, 2 falling,
-  3 rising; manual section 3.3) cannot be safely confirmed. The occurrence
-  flag does not report configured mode, so no mode setter or timed release
-  of a pending change is exposed.
-* Confirmed uplinks (`05`) use different layouts across generic stack
-  versions. The older LDDS75 manual's `05 00 00 01` example conflicts with
-  the newer generic three-argument interpretation, and no LDDS75 firmware to
-  stack mapping is established. No confirmation-mode setter is exposed.
-* The generic `26 01` firmware/status request requires stack 006, but its
-  five-byte description does not establish an unambiguous LDDS75 firmware
-  encoding or stack mapping. Configuration, status and time synchronization
-  controls are therefore not exposed.
-* Debug (`F1`), hardware-specific power IC selection (`FF`), reboot, radio and
-  region changes, credentials, factory reset, BLE/UART, firmware flashing,
-  and arbitrary raw commands are outside ordinary application controls.
+Only the reporting-interval command is implemented. Interrupt-mode changes,
+confirmed-uplink settings, status/configuration requests, time synchronization,
+radio settings, reset, firmware maintenance, and raw commands are not exposed.
+The available references do not establish safe, consistent command formats
+for those operations.
 
 ## Transport
 

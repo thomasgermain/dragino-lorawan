@@ -1,4 +1,4 @@
-# LDS02 protocol and integration contract
+# LDS02 protocol reference
 
 This reference covers the LDS02 door sensor. It
 uses the [LDS02 manual][manual], the [legacy codec][legacy-codec], and the
@@ -57,24 +57,12 @@ commands. They use the transport below and never mutate reported values.
 | Set initial count | Unsupported | Manual 4.8: firmware 1.8.2+, `aa` + uint24 in normal mode, or `aa` + selector + uint24 in EDC mode | The correct length depends on an unconfirmed EDC setting. |
 | Combined-mode changes, configuration/status requests, time sync | Unsupported | No LDS02-specific safe command and report established | No configuration or diagnostic readback. |
 
-## Documented but not exposed
+## Unsupported commands
 
-* **EDC and count writes:** the firmware minimum cannot be verified from an
-  LDS02 uplink, and an EDC report cannot confirm an EDC disable or threshold.
-  There is no safe mode-transition confirmation or way to choose the `aa`
-  command length reliably. No pending-mode guard or EDC setter is exposed.
-* **Timeout details:** the manual explicitly demonstrates monitoring the open
-  state and disabling the alarm; it does not establish closed-state monitoring
-  semantics or the meaning of every possible reserved selector. The timeout
-  width permits 1..65535 seconds, but the manual does not specify a narrower
-  device range.
-* **History and time:** no LDS02 history records, polling, clock or
-  synchronization command are established. History is not merged into live
-  state when distinguishable by port.
-* **Radio and maintenance:** confirmed uplink selection, ADR/data rate,
-  frequency band, credentials, reboot, factory reset, firmware flashing and
-  serial access are not ordinary application controls. No arbitrary raw
-  command API is provided.
+EDC configuration and count writes, combined-mode changes, configuration
+readback, history, time synchronization, radio settings, reset, and firmware
+maintenance are not exposed. Their command formats or readback are not
+established well enough for safe use. There is no arbitrary raw-command API.
 
 ## Transport
 

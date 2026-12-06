@@ -1,4 +1,4 @@
-# LHT52 protocol and integration contract
+# LHT52 protocol reference
 
 This reference covers the LHT52 temperature and humidity sensor and
 its optional AS-01/DS18B20 probe.
@@ -60,26 +60,12 @@ that stack to an LHT52 firmware version. This library does not guess such a
 mapping. In particular, generic `26 01` must not be used to request LHT52
 status: the LHT52 manual assigns `26` to rejoin timing instead.
 
-## Documented but not exposed
+## Unsupported commands
 
-* Alarm-mode control (`A5`, or the combined `AA` mode/interval/threshold
-  command) is not exposed. The documented reports do not authoritatively
-  identify the active alarm mode, so a safe pending-mode guard could not be
-  confirmed. The manual also says the mode change requires a reset.
-* Alarm-check interval and temperature thresholds are not exposed. The
-  manual's command table calls `A7 00 02` an interval setter, while its
-  [example screenshot][alarm-example] uses `A6 00 02` for the interval and
-  `A7 00 0F 00 32` for the temperature range. Firmware/length dispatch and
-  negative-threshold encoding are not established.
-* History polling and replay, time setting/synchronization, and generic
-  configuration readback have no supported LHT52-specific contract here.
-  The manual documents history polling and AT clock access, but neither proves
-  a safe live-state or time-setting API.
-* Offline detection (`32`), rejoin timing (`26`), radio and region settings,
-  credentials, factory reset, BLE/UART, firmware flashing and arbitrary raw
-  commands are outside ordinary application controls. Firmware after v1.1
-  changes the documented offline-detection defaults; those defaults are not
-  inferred as reported settings.
+Alarm configuration, history, clock settings, offline detection, rejoin
+timing, radio settings, reset, firmware maintenance, and raw commands are not
+exposed. The manual has conflicting alarm command examples, and no supported
+readback confirms the alarm mode or thresholds.
 
 ## Transport
 

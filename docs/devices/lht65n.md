@@ -1,4 +1,4 @@
-# LHT65N protocol and integration contract
+# LHT65N protocol reference
 
 This reference covers the LHT65N/S application protocol. The
 [device manual][manual], [official codec][codec], and [generic commands][generic]
@@ -89,24 +89,12 @@ keeps it; definite local rejection because the device is closed or has no
 sender releases it. There is no timer-based recovery or implied application.
 If the device never emits the requested live selector, the guard stays active.
 
-## Documented but not exposed
+## Unsupported commands
 
-* Alarm-mode writes (`A5`, and the older `AA` layout), threshold, fluctuation,
-  sampling and LED-alarm controls are not exposed. Alarm mode cannot be
-  authoritatively confirmed by a fresh live selector, and firmware descriptions
-  and mode-3 threshold examples conflict. FPort 8 readback does not establish
-  the required live-mode confirmation.
-* External-mode writes 10 and 11 are not exposed without explicit verified
-  device-specific downlink vectors. Their live readings remain supported.
-  The manual also gives conflicting `A2 07` and `A2 08` count examples; only
-  the explicit 32-bit selector-8 form is exposed.
-* Time-sync interval (`29`) lacks an established accepted range; direct clock
-  setting (`30`) includes an unexplained final byte. Neither is guessed.
-  Datalog configuration, clearing (`A3`), polling (`31`) and replay are not
-  exposed without a shared history API.
-* Radio/region and identity configuration, keys, factory reset, OTA,
-  BLE/UART, and arbitrary raw commands are outside ordinary application
-  configuration.
+Only the commands listed above are implemented. Alarm settings, external
+modes 10/11, datalog management, direct clock setting, radio configuration,
+reset, firmware maintenance, and raw commands are not exposed. Some published
+command formats or readback are incomplete or conflicting.
 
 ## Transport
 

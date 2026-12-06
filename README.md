@@ -127,56 +127,6 @@ relay and digital-output commands wait for acknowledgement; its other commands
 are queued without waiting. LDS02, LWL02, LHT65N, and CPL03-LB commands are
 queued for the device's next receive window.
 
-## Development
-
-Each supported device has a subpackage in `src/dragino_lorawan/devices/`:
-
-- `decode.py` contains a pure decoder and its protocol constants. It imports only
-  from `payload.py` and, when genuinely needed, an older variant's decoder.
-- `model.py` contains the model, its properties and downlink commands, and its
-  `decode` classmethod.
-- `__init__.py` explicitly exports the model and any public capability or helper
-  classes.
-
-Shared live-device handling and `VENDOR_ID` live in `device.py`, decoded payload
-types and helpers in `payload.py`, and the shared contact model in
-`devices/contact.py`. Code shared by multiple devices belongs in these or another
-shared module, not in an unrelated device's folder. Cross-device imports are
-restricted to newer variants importing older variants, without cycles.
-
-To add a device:
-
-1. Create its subpackage and export its public model and helper classes.
-2. Implement the pure `decode.py`, including its protocol constants.
-3. Implement `model.py` with the properties, commands, and `decode` override.
-4. Import and register the model in `DraginoDevices.DEVICES` and the package
-   `__all__`, and add device tests under `tests/devices/`.
-5. Document protocol details that go beyond the README table, such as
-   configuration readback and command vectors, in `docs/devices/<device>.md`.
-
-Import models from `dragino_lorawan`, and decoder functions or constants from
-the device's `decode.py`.
-
-```sh
-uv sync
-uv run pytest
-uv run ruff check .
-uv run ruff format --check .
-uv run mypy
-uv build
-```
-
-Tests include reference outputs from the vendor JavaScript codecs for every
-decoder family, and malformed, partial, and out-of-order messages.
-See [fixture provenance and regeneration](tests/fixtures/README.md).
-
-Release Please automatically dispatches the PyPI publishing workflow on the release
-tag after creating a release.
-
-Dependabot checks Python and GitHub Actions dependencies weekly. To check manually,
-open **Insights → Dependency graph → Dependabot**, select **Recent update jobs**
-for the desired ecosystem, then select **Check for updates**.
-
 ## License
 
 Apache-2.0. See [NOTICE](NOTICE) for attribution.

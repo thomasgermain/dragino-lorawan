@@ -1,4 +1,4 @@
-# LSE01 protocol and integration contract
+# LSE01 protocol reference
 
 This reference covers the LSE01 application protocol, not firmware updates or
 all Dragino devices. Examples are protocol vectors unless explicitly identified
@@ -66,16 +66,11 @@ A definite local `DownlinkError` may release the guard when no sender is
 available. Queue uncertainty and cancellation keep the guard until a matching
 live report arrives. Queueing, transmission, or ACK cannot confirm a setting.
 
-## Documented but not exposed
+## Unsupported commands
 
-* `INTMOD` is listed with opcode `06` and a 4-byte payload in the manual, but
-  the reviewed source does not establish a complete safe argument layout or
-  range. It is not exposed.
-* Reboot, factory reset, radio and region configuration, credentials, BLE/UART,
-  OTA, firmware flashing, and arbitrary raw commands are outside this library's
-  ordinary application controls.
-* Historical/replayed payloads are not decoded as live state. No history
-  polling or datalog API is established here.
+Interrupt-mode settings, history management, radio configuration, reset,
+firmware maintenance, and raw commands are not exposed. Historical or replayed
+payloads are not decoded as live readings.
 
 ## Transport
 

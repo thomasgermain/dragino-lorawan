@@ -1,4 +1,4 @@
-# LWL02 protocol and integration contract
+# LWL02 protocol reference
 
 This reference covers the LWL02, not the similarly named LWL03 or LWL04. It
 uses the [LWL02 manual][manual] and [vendor codec][codec], with the scope of
@@ -102,28 +102,12 @@ report can show the result of a reset, but does not confirm an interval or
 event-reporting setting. Applications must not treat a queued command, TX, or
 ACK as readback.
 
-## Documented but not exposed
+## Unsupported commands
 
-* **Timeout configuration:** the manual gives `a9` examples but says the LWL02
-  timeout is fixed at ten minutes while also describing a 30-second example.
-  Until the LWL02-specific enable/disable and timing behavior is resolved, no
-  timeout-alarm setter is exposed.
-* **Configuration and diagnostics:** the reviewed LWL02 manual and codec do
-  not establish a configuration report, status report, firmware-version
-  uplink, or corresponding request commands. Settings cannot be presented as
-  reported or confirmed.
-* **Mode changes:** the codec recognizes combined mode, but the reviewed LWL02
-  sources do not establish a safe mode-change command or its applicability.
-  There is no mode setter or pending-mode guard.
-* **History and time:** no LWL02 history-record format, polling command, device
-  timestamp, or time-synchronization command is established. Unsupported
-  ports are ignored. A replay indistinguishable from an FPort 10 live frame
-  cannot be identified as historical by this protocol.
-* **Radio and maintenance:** confirmed uplink selection, ADR/data rate,
-  frequency band, credentials, device reset, firmware updates, and serial
-  access are outside the ordinary application surface. The manual's
-  pre-/post-v1.6 sub-band distinction is not a firmware detector or a reason
-  to expose radio changes.
+Timeout-alarm settings, configuration/status requests, mode changes, history
+and clock management, radio configuration, reset, and firmware maintenance
+are not exposed. The documented timeout behavior conflicts, so no setter is
+provided. Historical frames are not decoded as live readings.
 
 ## Transport
 

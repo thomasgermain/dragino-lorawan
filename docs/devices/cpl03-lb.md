@@ -1,4 +1,4 @@
-# CPL03-LB protocol and integration contract
+# CPL03-LB protocol reference
 
 This reference covers the CPL03-LB application protocol, not firmware updates or
 all Dragino devices. The source is the [CPL03-LB/LS manual][manual], with
@@ -100,26 +100,13 @@ Queueing, transmission, or ACK cannot confirm a setting; a later FPort 4
 response confirms only its reported fields. Counter resets and rollovers are
 device measurements, not errors to be silently adjusted.
 
-### Documented but not exposed
+### Unsupported commands
 
-* MOD1/MOD3 trigger setters: the modern mode sections and legacy table disagree
-  about command lengths and selectors, so their safe firmware dispatch is not
-  established. MOD2 uses the newer five-byte form above.
-* MOD4 trigger, count-mode and counter-write applicability is not sufficiently
-  established for control; the directional *measurements* remain supported.
-* People-count delay (`0D` + uint16 ms, MOD4, 1.1.3+) and LBT (`0D` + uint8,
-  1.1.4+) reuse an opcode. The manual does not establish dispatch by length;
-  neither command is exposed. LBT must never be sent to 1.1.3.
-* The manual gives `28 01 08` and `28 01 F4` time-zone examples but does not
-  establish the accepted range. It gives timestamp example `30 60 13 7A FD 00`
-  without explaining the final byte. PNACKMD and SYNCTDC are described as AT
-  settings, but the reviewed generic command reference does not establish
-  their CPL03 downlink encodings. Datalog control is likewise not exposed
-  without a verified command. Time synchronization is not disabled by default.
-* The vendor documents radio configuration, credentials, region/band,
-  factory reset, BLE/UART, and OTA operations outside this application
-  surface. Those potentially disruptive or security-sensitive operations are
-  intentionally not provided as generic arbitrary commands.
+Only the commands listed above are implemented. MOD1/MOD3 trigger controls,
+MOD4 writes, people-count delay, LBT, datalog control, clock setting, radio
+configuration, credentials, reset, and firmware maintenance are not exposed.
+Some documented opcodes conflict or lack a verified command format; there is
+no arbitrary raw-command API.
 
 ## Transport
 

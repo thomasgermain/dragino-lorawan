@@ -18,6 +18,14 @@ This library powers the
 | LDDS75 | Distance, battery, interrupt, DS18B20 temperature, sensor detection | Reporting interval; see [LDDS75 protocol](docs/devices/ldds75.md) | ChirpStack, TTS |
 | LSE01 | Calibrated or raw soil moisture/temperature/conductivity, DS18B20 temperature, battery, interrupt, firmware | Reporting interval, confirmed uplinks, raw/calibrated mode; see [LSE01 protocol](docs/devices/lse01.md) | TTS |
 
+## Contributing a device
+
+When adding support for a Dragino device, follow the
+[device-support skill](.agents/skills/dragino-device-support/SKILL.md). Before
+submitting a pull request, test the implementation with the actual device and
+include the model, firmware version, and observed results. Synthetic payloads
+and automated tests do not replace real-device verification.
+
 Every model also exposes `rssi` and `snr` from the strongest gateway reception of
 the latest uplink, when the connection reports gateway metadata.
 
